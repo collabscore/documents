@@ -2,6 +2,8 @@
 
 A 'direction' is any instructions that encodes a performance indication, such as a dynamics or a mere textual directive. In general a direction is not specifically attached to a music event (note, chord or rest). And therefore the issue is how to specify the placement.
 
+https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/direction/
+
 We focus on dynamics in the following.
 
 ## Dynamics
