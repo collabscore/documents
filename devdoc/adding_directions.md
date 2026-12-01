@@ -21,4 +21,24 @@ cresc = dynamics.Crescendo([n1, n2, n3])
 s.insert(0, cresc)
 ```
 
+This is also, implicitly,  the way it works in MusicXML: we add a ``direction`` element in the music flow.
+
+```xml
+<direction placement="below">
+   <direction-type>
+      <dynamics default-y="-67">
+         <f/>
+      </dynamics>
+   </direction-type>
+   <sound dynamics="100"/>
+</direction>
+```
+
+In MEI, see https://music-encoding.org/guidelines/v5/content/cmn.html#cmnDynam.
+
+```xml
+<dynam staff="1" tstamp="1">p</dynam>
+```
+
+
 
