@@ -12,6 +12,8 @@ For each element, we give it expression in Music21 (and refer to the correspondi
 
 ## Directions
 
+Since a direction is not attached to a specific event, we must specify where is has to be inserted in the notation layout. This is  done by an explicit 
+position relative to the beginning of a measure, and some other optinal positioning attributes (.e.g, above or below the staff).
 ### Dynamics
 
 In Music21, dynamics correspond to a class https://music21.org/music21docs/moduleReference/moduleDynamics.html#module-music21.dynamics. A dynamics object can be inserted in a stream at a specific position.
@@ -48,8 +50,49 @@ In MEI, see https://music-encoding.org/guidelines/v5/content/cmn.html#cmnDynam.
 
 Todo, not exhaustive.
 
-## Articulations
+## Single-event articulations
 
+In Music21, SE articulations belong to the general category of *articulations* (https://music21.org/music21docs/usersGuide/usersGuide_32_articulations.html)..
+This includes:
+ - Accents
+ - Fingering
+ - Bow direction
+ - ...
+
+Note: the doc refers to a Chapter 23 devoted to "Expressions and ornaments" but it does seem to exist yet.
+
+### Accents
+
+```python
+n2 = note.Note('d5')
+n2.articulations = [articulations.StrongAccent()]
+n2.quarterLength = 0.75
+s.append(n2)
+``
+
+
+## Multi events articulations
+
+In Music21, multi events articulations belong to the general category of *spanners* (https://music21.org/music21docs/usersGuide/usersGuide_29_spanners.html). 
+This includes
+ - Slurs
+ - Crescendi / descr.
+ - Glissandi
+ - Octaviattions
+
+In general, one collects the events covered by the ME articulation, and give the list as parameter to the articulation object.
+
+### Slurs
+
+```python
+m2 = p.getElementsByClass('Measure')[1]
+f = m1.notes[-1]
+g = m2.notes[0]
+a = m2.notes[1]
+sl2 = spanner.Slur([f, g, a])
+``
+
+### Crescendi / decrescendi
 
 ```python
 from music21 import dynamics, note, stream
@@ -63,7 +106,6 @@ s.append([n1, n2, n3])
 cresc = dynamics.Crescendo([n1, n2, n3])
 s.insert(0, cresc)
 ```
-
 
 
 
