@@ -25,7 +25,7 @@ s.insert(2, note.Note('F#5', type='half'))
 s.insert(0, dynamics.Dynamic('pp'))
 s.insert(1, dynamics.Dynamic('mf'))
 s.insert(3, dynamics.Dynamic('fff'))
-``
+```
 
 In MusicXML, dynamics belong to the general category of *directions* (see
 https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/direction/). Example of a ``direction`` element in the music flow.
@@ -68,8 +68,7 @@ n2 = note.Note('d5')
 n2.articulations = [articulations.StrongAccent()]
 n2.quarterLength = 0.75
 s.append(n2)
-``
-
+```
 
 ## Multi events articulations
 
@@ -90,7 +89,7 @@ f = m1.notes[-1]
 g = m2.notes[0]
 a = m2.notes[1]
 sl2 = spanner.Slur([f, g, a])
-``
+```
 
 ### Crescendi / decrescendi
 
