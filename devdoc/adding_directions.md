@@ -1,12 +1,19 @@
-# Adding directions in a music document
+# Directions and articulations: from Music21 to XML encodings
 
-A 'direction' is any instructions that encodes a performance indication, such as a dynamics or a mere textual directive. In general a direction is not specifically attached to a music event (note, chord or rest). And therefore the issue is how to specify the placement.
+This document lists music notation elements that qualify the core music content (notes, chords, rests, grouped in voices). Since the denomination is highly variable,
+we adopt a consistent (yet arbitrary) vocabulary, and refer to its correspondence in the programming and encoding tools. 
 
-https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/direction/
+At the highest level we distinguish
 
-We focus on dynamics in the following.
+ - **Directions**: any instruction that encodes a performance indication that is *not specifically attached to a music event* (note, chord or rest). Dynamics or textual instructions are examples of directions.
+ - **Articulations**: a property attached to either a single event or a group of events. A *staccato* is an example of a single event articulation ; a *slur* is an example of a multi event articulation.
 
-## Dynamics
+For each element, we give it expression in Music21 (and refer to the corresponding documentation). Then the transcription of the element in MusicXML and MEI is given.
+
+## Directions
+
+### Dynamics
+
 
 In Music21, dynamics correspond to a class https://music21.org/music21docs/moduleReference/moduleDynamics.html#module-music21.dynamics. A dynamics object can be inserted in a stream at a specific position.
 
@@ -23,7 +30,8 @@ cresc = dynamics.Crescendo([n1, n2, n3])
 s.insert(0, cresc)
 ```
 
-This is also, implicitly,  the way it works in MusicXML: we add a ``direction`` element in the music flow.
+In MusicXML, dynamics belong to the general category of *directions* (see
+https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/direction/). Example of a ``direction`` element in the music flow.
 
 ```xml
 <direction placement="below">
