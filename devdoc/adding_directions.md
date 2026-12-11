@@ -14,21 +14,16 @@ For each element, we give it expression in Music21 (and refer to the correspondi
 
 ### Dynamics
 
-
 In Music21, dynamics correspond to a class https://music21.org/music21docs/moduleReference/moduleDynamics.html#module-music21.dynamics. A dynamics object can be inserted in a stream at a specific position.
 
 ```python
-from music21 import dynamics, note, stream
-
 s = stream.Stream()
-n1 = note.Note('C4', quarterLength=1)
-n2 = note.Note('D4', quarterLength=1)
-n3 = note.Note('E4', quarterLength=1)
-s.append([n1, n2, n3])
-
-cresc = dynamics.Crescendo([n1, n2, n3])
-s.insert(0, cresc)
-```
+s.insert(0, note.Note('E-4', type='half'))
+s.insert(2, note.Note('F#5', type='half'))
+s.insert(0, dynamics.Dynamic('pp'))
+s.insert(1, dynamics.Dynamic('mf'))
+s.insert(3, dynamics.Dynamic('fff'))
+``
 
 In MusicXML, dynamics belong to the general category of *directions* (see
 https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/direction/). Example of a ``direction`` element in the music flow.
@@ -49,6 +44,24 @@ In MEI, see https://music-encoding.org/guidelines/v5/content/cmn.html#cmnDynam.
 ```xml
 <dynam staff="1" tstamp="1">p</dynam>
 ```
+
+## Articulations
+
+
+
+```python
+from music21 import dynamics, note, stream
+
+s = stream.Stream()
+n1 = note.Note('C4', quarterLength=1)
+n2 = note.Note('D4', quarterLength=1)
+n3 = note.Note('E4', quarterLength=1)
+s.append([n1, n2, n3])
+
+cresc = dynamics.Crescendo([n1, n2, n3])
+s.insert(0, cresc)
+```
+
 
 
 
