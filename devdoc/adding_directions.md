@@ -44,9 +44,11 @@ In MEI, see https://music-encoding.org/guidelines/v5/content/cmn.html#cmnDynam.
 ```xml
 <dynam staff="1" tstamp="1">p</dynam>
 ```
+### Other directions : segno, metronome, footnote, octave-shift
+
+Todo, not exhaustive.
 
 ## Articulations
-
 
 
 ```python
